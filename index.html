@@ -158,7 +158,7 @@ body::after{content:"";position:fixed;inset:0;z-index:41;pointer-events:none;opa
 .ticket b{display:block;font:700 1.5rem ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;margin-top:4px}
 .ticket em{display:block;font:italic 500 .92rem var(--serif);margin-top:6px}
 .ticket.adult,.ticket.kid{animation:spill 1s cubic-bezier(.3,1.4,.5,1) both,tfloat 5s ease-in-out infinite;animation-delay:calc(.5s + var(--i)*.35s),calc(1.8s + var(--i)*.7s)}
-@keyframes spill{from{opacity:0;transform:translateY(-150px) scale(.3) rotate(-25deg)}}
+@keyframes spill{from{transform:translateY(-120px) scale(.5) rotate(-18deg)}}
 /* bilet dla dorosłej: elegancki, granat ze złotem */
 .ticket.adult{background:linear-gradient(135deg,#0e1f45,#15316a);color:var(--cream);border:1px solid var(--gold);box-shadow:inset 0 0 0 4px #0b1634,inset 0 0 0 5px #e3b86966}
 .ticket.adult small{color:var(--gold2);letter-spacing:.3em}
@@ -166,7 +166,7 @@ body::after{content:"";position:fixed;inset:0;z-index:41;pointer-events:none;opa
 /* bilet dla dziecka (5–7 lat): kolorowy, zaokrąglony, wesoły */
 .ticket.kid{background:linear-gradient(135deg,#ff7eb3,#ffb35c 55%,#ffe66d);color:#3b1250;border:3px dashed #fff;border-radius:24px;font-family:'Baloo 2','Comic Sans MS','Chalkboard SE',system-ui,sans-serif;transform:rotate(-1.2deg)}
 .ticket.kid small{font-weight:800;letter-spacing:.08em;font-size:.85rem}
-.ticket.kid b{font-family:inherit;font-weight:800;font-size:2rem;letter-spacing:.3em;text-shadow:2px 2px 0 #ffffffaa}
+.ticket.kid b{font-family:inherit;font-weight:800;font-size:clamp(.9rem,5.2vw,2rem);letter-spacing:.1em;overflow-wrap:anywhere;text-shadow:2px 2px 0 #ffffffaa}
 .ticket.kid em{font:600 .95rem 'Baloo 2','Comic Sans MS',system-ui,sans-serif}
 /* prezent do kliknięcia */
 .giftbtn{display:block;margin:14px auto 0;background:none;border:0;cursor:pointer;color:var(--gold2);padding:0;text-align:center}
@@ -211,7 +211,11 @@ footer{position:relative;z-index:2;text-align:center;padding:50px 20px 100px;col
 .stage:not([data-s="0"]) .tsnow,.stage:not([data-s="0"]) .gsnow,.stage:not([data-s="0"]) .tfl{opacity:.95}
 .tf{animation:tfall linear infinite}
 @keyframes tfall{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}90%{opacity:.8}100%{transform:translate(var(--dx,0),430px);opacity:0}}
-.card{position:relative}
+.card{position:relative;min-width:0;max-width:100%}
+.step,.steps,.tickets,.ticket{min-width:0;max-width:100%}
+.step .card{width:100%}
+#note{scroll-margin-top:14vh}
+@media (max-width:860px){#note{scroll-margin-top:calc(42svh + 16px)}}
 .card::before{display:none;content:"";position:absolute;left:18px;right:18px;top:-8px;height:14px;pointer-events:none;border-radius:8px;
   background:radial-gradient(circle at 50% 100%,#f7faff 0 62%,transparent 64%) 0 100%/var(--b,38px) 100% repeat-x,linear-gradient(#f7faff,#f7faff) 0 100%/100% 5px no-repeat;
   filter:drop-shadow(0 0 6px #ffffff55);opacity:0;transform:scaleY(.15);transform-origin:bottom;transition:opacity 1.4s .5s,transform 1.8s .5s}
@@ -514,7 +518,7 @@ function loop(){
   });
   if (parts.length) requestAnimationFrame(loop); else running = false;
 }
-$('open').onclick = () => { $('open').classList.add('opened'); $('note').classList.add('show'); burst(); chime(); $('note').scrollIntoView({behavior: REDUCED?'auto':'smooth', block:'center'}); };
+$('open').onclick = () => { $('open').classList.add('opened'); $('note').classList.add('show'); burst(); chime(); $('note').scrollIntoView({behavior: REDUCED?'auto':'smooth', block:'start'}); };
 $('again').onclick = burst;
 // Bilety do kina z kodami (textContent — bezpieczne wstawianie)
 // [0] = bilet dla dorosłej Pauliny, [1] = bilet dla dziecka (5–7 lat)
